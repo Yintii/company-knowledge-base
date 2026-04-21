@@ -1,0 +1,32 @@
+<%= form_with model: kb_record do |form| %>
+
+  <% if form.object.errors.any? %>
+  <p class="error">
+    <%= form.object.errors.full_messages.first %>
+  </p>
+  <% end %>
+
+  <div class="border rounded-lg p-5 my-5">
+    <%= form.label :featured_image, style: "display: block" %>
+    <%= form.file_field :featured_image, accept: "image/*",
+                        class: "p-5 m-5 dark-btn"%>
+  </div>
+
+  <div class="flex flex-col">
+    <%= form.label :name %>
+    <%= form.text_field :name,
+                        class: "bg-white border border-solid border-black rounded-lg p-2"%>
+  </div>
+
+  <div>
+    <%= form.label :description, style: "display:block" %>
+    <%= form.rich_textarea :description %>
+  </div>
+
+
+
+  <div>
+    <%= form.submit "Publish", class: "dark-btn my-5" %>
+    <%= button_tag "Save Draft", type: "submit", name: "commit", value: "draft", class: "light-btn my-5" %>
+  </div>
+<% end %>

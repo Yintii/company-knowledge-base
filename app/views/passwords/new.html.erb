@@ -1,0 +1,15 @@
+
+
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+
+<%= form_with url: passwords_path, class: "flex flex-col box-border items-center" do |form| %>
+<h1>Forgot your password?</h1>
+  <%= form.email_field :email_address,
+                        required: true,
+                        autofocus: true,
+                        class: "max-w-md p-2 bg-white border border-solid border-black rounded-lg",
+                        autocomplete: "username",
+                        placeholder: "Enter your email address",
+                        value: params[:email_address] %><br>
+  <%= form.submit "Email reset instructions", class: "bg-black px-5 py-2 text-white rounded-lg" %>
+<% end %>

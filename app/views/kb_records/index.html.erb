@@ -1,0 +1,26 @@
+<h1 class="text-lg font-bold text-center w-150 mx-auto">HCI Knowledge Base</h1>
+
+<form action="/" method="get" class="my-4 w-50 mx-auto flex justify-center">
+  <input type="text"
+         name="query"
+         value="<%= params[:query] %>"
+         placeholder="Search records..."
+         class="border rounded p-2">
+  <button type="submit" class="bg-black text-white p-2 rounded ml-2">Search</button>
+</form>
+
+
+<div id="KbRecords" class="bg-stone-100 m-5 p-5 max-h-100 rounded-lg">
+    <%if @kb_records.present? %>
+
+        <% @kb_records.each do |kbr| %>
+        <div>
+            <%= link_to kbr.name,
+                        kb_record_path(kbr.id),
+                        class: "underline m-5" %>
+        </div>
+        <% end %>
+    <% else %>
+    <p class="text-center">Type in keywords to search the kb</p>
+    <% end %>
+</div>

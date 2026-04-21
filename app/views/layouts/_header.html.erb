@@ -1,0 +1,15 @@
+<header class="bg-white">
+  <nav aria-label="Global" class="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8">
+    <div class="flex flex-col items-center basis-auto">
+      <%= link_to image_tag('HCILogo.png'), root_path %>
+    </div>
+    <div class="flex items-center justify-end w-xs basis-full">
+    <% if authenticated? %>
+      <%= link_to "New Record", new_kb_record_path,
+                  class: "dark-btn mx-4" %>
+    <% end %>
+    <%= link_to "Login", new_session_path unless authenticated? %>
+    <%= button_to "Log out", session_path, method: :delete if authenticated? %>
+    </div>
+  </nav>
+</header>

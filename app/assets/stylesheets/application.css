@@ -1,0 +1,79 @@
+/*
+ * This is a manifest file that'll be compiled into application.css.
+ *
+ * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
+ * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
+ * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
+ * depending on specificity.
+ *
+ * Consider organizing styles into separate files for maintainability.
+ */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 1rem;
+}
+
+h1, h2, h3, h4{
+  font-weight: bold;
+}
+
+h1{
+  font-size: 3rem;
+}
+h2{
+  font-size: 2rem;
+}
+h3{
+  font-size: 1rem;
+}
+
+.dark-btn,
+.danger-btn,
+.light-btn{
+  color: white;
+  border-radius: 15px;
+  padding:1rem;
+}
+
+.dark-btn{
+  background-color: black;
+}
+
+.danger-btn{
+  background-color:red;
+}
+
+.light-btn{
+  background-color: teal;
+}
+
+nav a {
+  display: inline-block;
+}
+
+main {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.alert,
+.error {
+  color: red;
+}
+
+.notice {
+  color: green;
+}
+
+section.kb_record {
+  display: flex;
+  gap: 1rem;
+  flex-direction: row;
+}
+
+section.kb_record img {
+  border-radius: 8px;
+  flex-basis: 50%;
+  max-width: 50%;
+}
