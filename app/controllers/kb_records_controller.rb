@@ -4,9 +4,9 @@ class KbRecordsController < ApplicationController
 
 
   def index
+    @kb_records = KbRecord.where(status: "published")
     if params[:query].present?
-      @kb_records = KbRecord.where(status: "published")
-                          .where("name LIKE ?", "%#{params[:query]}%")
+      @kb_records = @kb_records.where("name LIKE ?", "%#{params[:query]}%")
     end
   end
 
@@ -19,12 +19,12 @@ class KbRecordsController < ApplicationController
 
   def create
     @kb_record = KbRecord.new(kb_record_params)
+    @kb_record.user = Current.user
     @kb_record.status = params[:commit] == "draft" ? "draft" : "published"
-
     if @kb_record.save
       redirect_to @kb_record, notice: "Record saved."
     else
-      render :new
+      render :new, status: :unprocessable_entity
     end
   end
 
@@ -32,8 +32,9 @@ class KbRecordsController < ApplicationController
   end
 
   def update
+    @kb_record.status = params[:commit] == "draft" ? "draft" : "published"
     if @kb_record.update(kb_record_params)
-      redirect_to @kb_record
+      redirect_to @kb_record, notice: "Record updated."
     else
       render :edit, status: :unprocessable_entity
     end

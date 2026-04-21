@@ -3,4 +3,6 @@ class KbRecord < ApplicationRecord
     has_one_attached :featured_image
     has_rich_text :description
     validates :name, presence: true
+    belongs_to :user
+    validates :user, presence: true
 end

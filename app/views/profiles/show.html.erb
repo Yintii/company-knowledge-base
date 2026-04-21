@@ -1,0 +1,30 @@
+<!-- app/views/profiles/show.html.erb -->
+<h1 class="text-2xl font-bold m-5">My Profile</h1>
+
+<div class="m-5">
+  <h2 class="text-xl font-semibold mb-3">My Drafts</h2>
+  <% if @drafts.present? %>
+    <% @drafts.each do |kbr| %>
+      <div class="bg-stone-100 p-3 rounded mb-2 flex justify-between">
+        <%= link_to kbr.name, kb_record_path(kbr), class: "underline" %>
+        <%= link_to "Edit", edit_kb_record_path(kbr), class: "text-sm text-gray-500" %>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-gray-500">No drafts yet.</p>
+  <% end %>
+</div>
+
+<div class="m-5">
+  <h2 class="text-xl font-semibold mb-3">My Published Articles</h2>
+  <% if @published.present? %>
+    <% @published.each do |kbr| %>
+      <div class="bg-stone-100 p-3 rounded mb-2 flex justify-between">
+        <%= link_to kbr.name, kb_record_path(kbr), class: "underline" %>
+        <%= link_to "Edit", edit_kb_record_path(kbr), class: "text-sm text-gray-500" %>
+      </div>
+    <% end %>
+  <% else %>
+    <p class="text-gray-500">No published articles yet.</p>
+  <% end %>
+</div>

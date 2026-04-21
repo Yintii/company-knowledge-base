@@ -9,7 +9,8 @@
                   class: "dark-btn mx-4" %>
     <% end %>
     <%= link_to "Login", new_session_path unless authenticated? %>
-    <%= button_to "Log out", session_path, method: :delete if authenticated? %>
+    <%= link_to "My Profile", profile_path if authenticated? %>
+    <%= button_to "Log out", session_path, class:"mx-4", method: :delete if authenticated? %>
     </div>
   </nav>
 </header>
