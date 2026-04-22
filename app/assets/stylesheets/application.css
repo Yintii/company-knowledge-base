@@ -66,10 +66,10 @@ main {
   color: green;
 }
 
-section.kb_record {
+section.kb_record{
   display: flex;
+  flex-flow: column nowrap;
   gap: 1rem;
-  flex-direction: row;
 }
 
 section.kb_record img {

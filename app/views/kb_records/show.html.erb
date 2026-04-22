@@ -3,14 +3,11 @@
             class: "dark-btn" %>
 
 
-<section class="kb_record my-5">
+<section class="kb_record flex flex-col items-center justify-center my-5">
   <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
-
-  <section class="kb_record_info">
   <% cache @kb_record do %>
     <h1><%= @kb_record.name %></h1>
     <%= @kb_record.description %>
-    <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
   <% end %>
 
   <% if authenticated? %>
@@ -19,6 +16,5 @@
       <%= button_to "Delete", @kb_record, method: :delete, data: { turbo_confirm: "Are you sure?"}, class: "danger-btn" %>
     </div>
   <% end %>
-  </section>
 </section>
 
