@@ -429,6 +429,10 @@ trix-editor .attachment__metadata {
   padding: 0 0.5em;
   max-width: 33%;
 }
+.trix-content  a{
+  color: blue;
+  text-decoration: underline;
+}
 
 .trix-content .attachment-gallery.attachment-gallery--2 > action-text-attachment,
 .trix-content .attachment-gallery.attachment-gallery--2 > .attachment, .trix-content .attachment-gallery.attachment-gallery--4 > action-text-attachment,

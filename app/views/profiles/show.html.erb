@@ -10,8 +10,8 @@
           <%= link_to kbr.name, kb_record_path(kbr), class: "underline font-medium" %>
           <span class="text-sm text-gray-500 ml-2">by <%= kbr.user.email_address %></span>
         </div>
-        <div class="flex gap-2">
-          <%= link_to "Review", kb_record_path(kbr), class: "text-sm text-blue-600" %>
+        <div class="flex gap-2 flex items-center">
+          <%= link_to "Review", kb_record_path(kbr), class: "text-sm text-blue-500" %>
           <%= button_to "Approve", approve_kb_record_path(kbr), method: :patch,
                 class: "text-sm bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700" %>
         </div>
