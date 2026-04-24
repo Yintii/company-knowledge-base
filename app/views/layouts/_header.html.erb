@@ -18,7 +18,9 @@
       <% end %>
     <% end %>
 
-    <%= link_to "Login", new_session_path unless authenticated? %>
+    <% unless authenticated? %>
+      <%= link_to "Login", new_session_path, class: "dark-btn" %>
+    <% end %>
     <%= button_to "Log out", session_path, class:"mx-4 danger-btn cursor-pointer", method: :delete if authenticated? %>
     </div>
   </nav>

@@ -33,6 +33,8 @@ h3{
 
 .article-title-card{
   position: relative;
+  height:250px;
+  width:100vw;
 }
 .article-title-card>.image-overlay{
   position:absolute;
@@ -54,7 +56,9 @@ h3{
   transform: translate(-50%, -50%);
 }
 .article-title-card>img{
-  width:100%;
+  width:100vw;
+  object-fit: cover;
+  height: 250px;
 }
 
 .dark-btn,
