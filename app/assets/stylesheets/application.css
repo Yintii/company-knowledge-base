@@ -9,6 +9,8 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
+
+
 body {
   font-family: Arial, Helvetica, sans-serif;
   padding: 1rem;
@@ -20,6 +22,7 @@ h1, h2, h3, h4{
 
 h1{
   font-size: 3rem;
+  padding: 1rem 0;
 }
 h2{
   font-size: 2rem;
@@ -28,24 +31,70 @@ h3{
   font-size: 1rem;
 }
 
+.article-title-card{
+  position: relative;
+}
+.article-title-card>.image-overlay{
+  position:absolute;
+  top:0;
+  bottom:0;
+  left: 0;
+  right: 0;
+  background:rgba(0,0,0,0.75);
+}
+.article-title-card>h1{
+  position: absolute;
+  top:50%;
+  left:50%;
+  width:100%;
+  text-overflow: clip;
+  padding: 1rem;
+  color:white;
+  z-index: 10;
+  transform: translate(-50%, -50%);
+}
+.article-title-card>img{
+  width:100%;
+}
+
 .dark-btn,
 .danger-btn,
 .light-btn{
-  color: white;
   border-radius: 15px;
   padding:1rem;
+  transition: .25s;
 }
 
 .dark-btn{
   background-color: black;
+  color:white;
+  border: 2px solid black;
+}
+.dark-btn:hover{
+  color:black;
+  background-color:white;
 }
 
 .danger-btn{
+  color:white;
   background-color:red;
+  border: 2px solid red;
+}
+
+.danger-btn:hover{
+  color:red;
+  background-color:white;
 }
 
 .light-btn{
+  color:white;
   background-color: teal;
+  border: 2px solid teal;
+}
+
+.light-btn:hover{
+  color:teal;
+  background-color:white;
 }
 
 nav a {
@@ -70,10 +119,4 @@ section.kb_record{
   display: flex;
   flex-flow: column nowrap;
   gap: 1rem;
-}
-
-section.kb_record img {
-  border-radius: 8px;
-  flex-basis: 50%;
-  max-width: 50%;
 }

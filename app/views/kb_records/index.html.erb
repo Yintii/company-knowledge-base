@@ -4,9 +4,11 @@
   <input type="text"
          name="query"
          value="<%= params[:query] %>"
-         placeholder="Search records..."
-         class="border w-100 rounded p-2">
-  <button type="submit" class="bg-black text-white p-2 rounded ml-2">Search</button>
+         placeholder="How to..."
+         class="border border-2 border-slate-500 w-100 rounded-full p-2">
+  <button type="submit" class="dark-btn mx-5">
+    <i class="fa-solid fa-magnifying-glass"></i>
+  </button>
 </form>
 
 
@@ -17,10 +19,10 @@
         <div>
             <%= link_to kbr.name,
                         kb_record_path(kbr.id),
-                        class: "underline m-5" %>
+                        class: "m-5 hover:text-sky-500" %>
         </div>
         <% end %>
     <% else %>
-    <p class="text-center">Type in keywords to search the kb</p>
+    <p class="text-center">Type in keywords to search the kb<i class="fa-solid fa-house"></i></p>
     <% end %>
 </div>

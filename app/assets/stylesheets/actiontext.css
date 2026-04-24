@@ -1,7 +1,10 @@
 /*
  * Default Trix editor styles. See Action Text overwrites below.
 */
-
+#kb_record_description{
+  overflow-y: scroll;
+  max-height: 50vh;
+}
 trix-editor {
   border: 1px solid #bbb;
   border-radius: 3px;

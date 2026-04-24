@@ -1,5 +1,6 @@
-<h1 class="text-xl font-bold py-5">New Record</h1>
+<%= render "shared/back-arrow" %>
+
+<h1>New Record</h1>
 
 <%= render "form", kb_record: @kb_record %>
-
-<%= link_to "Cancel", kb_records_path, class: "danger-btn" %>
+<%= render "shared/cancel-btn" %>

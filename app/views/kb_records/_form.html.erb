@@ -7,9 +7,9 @@
   <% end %>
 
   <div class="border rounded-lg p-5 my-5">
-    <%= form.label :featured_image, style: "display: block" %>
+    <%= form.label :featured_image, class: "block" %>
     <%= form.file_field :featured_image, accept: "image/*",
-                        class: "p-5 m-5 dark-btn"%>
+                        class: "p-5 m-5 dark-btn cursor-pointer"%>
   </div>
 
   <div class="flex flex-col">
@@ -26,7 +26,7 @@
 
 
   <div>
-    <%= form.submit "Publish", class: "dark-btn my-5" %>
-    <%= button_tag "Save Draft", type: "submit", name: "commit", value: "draft", class: "light-btn my-5" %>
+    <%= form.submit "Publish", class: "dark-btn my-5 cursor-pointer" %>
+    <%= button_tag "Save Draft", type: "submit", name: "commit", value: "draft", class: "light-btn my-5 cursor-pointer" %>
   </div>
 <% end %>

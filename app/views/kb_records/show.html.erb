@@ -1,19 +1,27 @@
-<%= link_to "Back",
-            kb_records_path,
-            class: "dark-btn" %>
-
-
-<section class="kb_record flex flex-col items-center justify-center my-5">
-  <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
+<%= render "shared/back-arrow" %>
+<section class="kb_record flex flex-col items-center justify-start my-5">
   <% cache @kb_record do %>
-    <h1><%= @kb_record.name %></h1>
-    <%= @kb_record.description %>
+    <div class="article-title-card">
+      <h1><%= @kb_record.name %></h1>
+      <div class="image-overlay"></div>
+      <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
+    </div>
+
+
+    <div class="overflow-y-scroll max-h-200 w-full my-5 p-5 border border-gray-300 rounded-sm">
+      <% if @kb_record.description.present? %>
+        <%= @kb_record.description%>
+      <% else %>
+        <p class="text-center text-gray-500">Ooops! Nothing to see here... (How embarassing...)</p>
+      <% end %>
+    </div>
+
   <% end %>
 
   <% if authenticated? %>
-    <div class="flex justify-between">
-      <%= link_to "Edit", edit_kb_record_path(@kb_record), class: "dark-btn" %>
-      <%= button_to "Delete", @kb_record, method: :delete, data: { turbo_confirm: "Are you sure?"}, class: "danger-btn" %>
+    <div class="flex w-full justify-between">
+      <%= render "shared/edit-btn" %>
+      <%= render "shared/delete-btn" %>
     </div>
   <% end %>
 </section>

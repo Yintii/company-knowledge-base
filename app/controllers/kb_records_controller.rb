@@ -4,8 +4,8 @@ class KbRecordsController < ApplicationController
 
 
   def index
-    @kb_records = KbRecord.where(status: "published")
     if params[:query].present?
+      @kb_records = KbRecord.where(status: "published")
       @kb_records = @kb_records.where("name LIKE ?", "%#{params[:query]}%")
     end
   end

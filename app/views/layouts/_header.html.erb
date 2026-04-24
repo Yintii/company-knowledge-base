@@ -4,13 +4,22 @@
       <%= link_to image_tag('HCILogo.png'), root_path %>
     </div>
     <div class="flex items-center justify-end w-xs basis-full">
+
     <% if authenticated? %>
-      <%= link_to "New Record", new_kb_record_path,
-                  class: "dark-btn mx-4" %>
+      <%= link_to new_kb_record_path, class: "dark-btn mx-4" do %>
+        <i class="fa-solid fa-plus"></i>
+      <% end %>
     <% end %>
+
+
+    <% if authenticated? %>
+      <%= link_to profile_path, class:"dark-btn" do %>
+        <i class="fa-solid fa-user"></i>
+      <% end %>
+    <% end %>
+
     <%= link_to "Login", new_session_path unless authenticated? %>
-    <%= link_to "My Profile", profile_path if authenticated? %>
-    <%= button_to "Log out", session_path, class:"mx-4", method: :delete if authenticated? %>
+    <%= button_to "Log out", session_path, class:"mx-4 danger-btn cursor-pointer", method: :delete if authenticated? %>
     </div>
   </nav>
 </header>
