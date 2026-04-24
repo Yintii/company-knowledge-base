@@ -1,5 +1,6 @@
 class KbRecordsController < ApplicationController
   before_action :set_kb_record, only: %i[show edit update destroy]
+  before_action :require_admin!, only: %i[destroy]
   allow_unauthenticated_access only: %i[index show]
 
 
@@ -42,7 +43,7 @@ class KbRecordsController < ApplicationController
 
   def destroy
     @kb_record.destroy
-    redirect_to kb_records_path
+    redirect_to kb_records_path, notice: "Record deleted."
   end
 
 

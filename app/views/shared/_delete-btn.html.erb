@@ -1,3 +1,5 @@
-<%= button_to @kb_record, method: :delete, data: { turbo_confirm: "Are you sure?"}, class: "danger-btn cursor-pointer" do %>
-  <i class="fa-solid fa-trash"></i>
+<% if Current.user&.admin? %>
+  <%= button_to @kb_record, method: :delete, data: { turbo_confirm: "Are you sure?"}, class: "danger-btn cursor-pointer" do %>
+    <i class="fa-solid fa-trash"></i>
+  <% end %>
 <% end %>

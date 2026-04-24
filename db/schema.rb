@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_21_212105) do
+ActiveRecord::Schema[8.1].define(version: 2026_04_24_173443) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -68,6 +68,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_21_212105) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.boolean "admin", default: false, null: false
     t.datetime "created_at", null: false
     t.string "email_address", null: false
     t.string "password_digest", null: false
@@ -80,4 +81,3 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_21_212105) do
   add_foreign_key "kb_records", "users"
   add_foreign_key "sessions", "users"
 end
-
