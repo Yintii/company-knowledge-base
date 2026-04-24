@@ -25,9 +25,12 @@
   <div class="m-5">
     <h2 class="text-xl font-semibold mb-3 text-amber-700">Pending Review</h2>
     <% @pending.each do |kbr| %>
-      <div class="bg-amber-50 p-3 rounded mb-2 flex justify-between border border-amber-200">
+      <div class="bg-amber-50 p-3 rounded mb-2 flex justify-between items-center border border-amber-200">
         <span class="text-gray-700"><%= kbr.name %></span>
-        <span class="text-sm text-amber-600">Awaiting admin approval</span>
+        <div class="flex items-center gap-3">
+          <%= link_to "Edit", edit_kb_record_path(kbr), class: "text-sm underline" %>
+          <span class="text-sm text-amber-600">Awaiting admin approval</span>
+        </div>
       </div>
     <% end %>
   </div>
