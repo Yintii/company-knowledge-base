@@ -2,7 +2,11 @@ Rails.application.routes.draw do
   get "profiles/show"
   resource :session
   resources :passwords, param: :token
-  resources :kb_records
+  resources :kb_records do
+    member do
+      patch :approve
+    end
+  end
   resource :profile, only: [:show]
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
