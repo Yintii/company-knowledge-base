@@ -9,20 +9,8 @@ class KbRecordsController < ApplicationController
       keywords = extract_keywords(params[:query])
 
       if keywords.any?
-        conditions = keywords.map { "name LIKE ?" }.join(" OR ")
-        values = keywords.map { |kw| "%#{kw}%" }
-
-        score_sql = keywords.map { "CASE WHEN name LIKE ? THEN 1 ELSE 0 END" }.join(" + ")
-        score_values = keywords.map { |kw| "%#{kw}%" }
-
-        @kb_records = KbRecord
-          .where(status: "published")
-          .where(conditions, *values)
-          .select("kb_records.*, (#{score_sql}) AS match_score")
-          .order("match_score DESC")
-          .limit(20)
+        @kb_records = KbRecord.search_by_keywords(keywords)
       else
-        # All words were stop words — fall back to raw LIKE on the full query
         @kb_records = KbRecord
           .where(status: "published")
           .where("name LIKE ?", "%#{params[:query].strip}%")
