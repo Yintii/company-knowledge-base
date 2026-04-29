@@ -4,6 +4,7 @@ class KbRecordsController < ApplicationController
   allow_unauthenticated_access only: %i[index show]
 
   def index
+    @kb_records = []
     if params[:query].present?
       @kb_records = KbRecord.where(status: "published")
       @kb_records = @kb_records.where("name LIKE ?", "%#{params[:query]}%")
@@ -33,6 +34,7 @@ class KbRecordsController < ApplicationController
 
   def update
     @kb_record.status = resolve_status
+    @kb_record.featured_image.purge if params[:remove_featured_image] == "1"
     if @kb_record.update(kb_record_params)
       redirect_to @kb_record, notice: "Record updated."
     else

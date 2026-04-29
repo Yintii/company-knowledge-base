@@ -1,28 +1,36 @@
 <h1 class="text-lg font-bold text-center w-150 mx-auto">HCI Knowledge Base</h1>
 
-<form action="/" method="get" class="my-4 w-full flex justify-center">
-  <input type="text"
-         name="query"
-         value="<%= params[:query] %>"
-         placeholder="How to..."
-         class="border border-2 border-slate-500 w-100 rounded-full p-2">
-  <button type="submit" class="dark-btn mx-3">
-    <i class="fa-solid fa-magnifying-glass"></i>
-  </button>
-</form>
+<div data-controller="live-search">
+  <form action="/" method="get"
+        class="my-4 w-full flex justify-center"
+        data-live-search-target="form"
+        data-turbo-frame="kb-results">
+    <input type="text"
+           name="query"
+           value="<%= params[:query] %>"
+           placeholder="How to..."
+           autocomplete="off"
+           data-action="input->live-search#search"
+           class="border border-2 border-slate-500 w-100 rounded-full p-2">
 
-
-<div id="KbRecords" class="bg-stone-100 m-5 p-5 max-h-100 rounded-lg">
-    <%if @kb_records.present? %>
-
-        <% @kb_records.each do |kbr| %>
-        <div>
-            <%= link_to kbr.name,
-                        kb_record_path(kbr.id),
-                        class: "m-5 hover:text-sky-500" %>
-        </div>
-        <% end %>
-    <% else %>
-    <p class="text-center">Type in keywords to search the kb<i class="fa-solid fa-house"></i></p>
-    <% end %>
+  </form>
 </div>
+
+<turbo-frame id="kb-results">
+  <div class="bg-stone-100 m-5 p-5 max-h-100 rounded-lg overflow-y-auto">
+    <% if @kb_records.present? %>
+      <% @kb_records.each do |kbr| %>
+        <div>
+          <%= link_to kbr.name, kb_record_path(kbr.id),
+              data: { turbo_frame: "_top"},
+              class: "m-5 hover:text-sky-500" %>
+        </div>
+      <% end %>
+    <% else %>
+      <p class="text-center">
+        Type in keywords to search the kb
+        <i class="fa-solid fa-house"></i>
+      </p>
+    <% end %>
+  </div>
+</turbo-frame>
