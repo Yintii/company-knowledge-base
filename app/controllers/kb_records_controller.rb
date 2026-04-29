@@ -6,8 +6,28 @@ class KbRecordsController < ApplicationController
   def index
     @kb_records = []
     if params[:query].present?
-      @kb_records = KbRecord.where(status: "published")
-      @kb_records = @kb_records.where("name LIKE ?", "%#{params[:query]}%")
+      keywords = extract_keywords(params[:query])
+
+      if keywords.any?
+        conditions = keywords.map { "name LIKE ?" }.join(" OR ")
+        values = keywords.map { |kw| "%#{kw}%" }
+
+        score_sql = keywords.map { "CASE WHEN name LIKE ? THEN 1 ELSE 0 END" }.join(" + ")
+        score_values = keywords.map { |kw| "%#{kw}%" }
+
+        @kb_records = KbRecord
+          .where(status: "published")
+          .where(conditions, *values)
+          .select("kb_records.*, (#{score_sql}) AS match_score")
+          .order("match_score DESC")
+          .limit(20)
+      else
+        # All words were stop words — fall back to raw LIKE on the full query
+        @kb_records = KbRecord
+          .where(status: "published")
+          .where("name LIKE ?", "%#{params[:query].strip}%")
+          .limit(20)
+      end
     end
   end
 
@@ -53,6 +73,21 @@ class KbRecordsController < ApplicationController
   end
 
   private
+
+  def extract_keywords(query)
+    stop_words = %w[
+      how to a an the is are was were be been being
+      have has had do does did will would could should
+      may might shall can i we you they he she it
+      what when where why which who make create get
+      in on at of for with about and or but
+    ]
+
+    query
+      .downcase
+      .split(/\W+/)
+      .reject { |w| stop_words.include?(w) || w.length < 2 }
+  end
 
   def resolve_status
     if params[:commit] == "draft"
