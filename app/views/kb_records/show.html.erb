@@ -2,7 +2,7 @@
 <section class="kb_record flex flex-col items-center justify-start my-5">
   <% cache @kb_record do %>
     <div class="article-title-card">
-      <h1><%= @kb_record.name %></h1>
+      <h1 class="text-center"><%= @kb_record.name %></h1>
       <div class="image-overlay"></div>
       <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
     </div>

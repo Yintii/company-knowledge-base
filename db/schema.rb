@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_04_24_173443) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_06_163959) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.text "body"
     t.datetime "created_at", null: false
@@ -51,6 +51,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_04_24_173443) do
 
   create_table "kb_records", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.string "kb_type"
     t.string "name"
     t.string "status"
     t.datetime "updated_at", null: false

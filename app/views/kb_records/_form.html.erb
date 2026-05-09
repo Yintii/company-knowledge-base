@@ -1,9 +1,34 @@
-<%= form_with model: kb_record, multipart: true do |form| %>
+<%= form_with model: kb_record, multipart: true, data: {controller: "kb-form"}  do |form| %>
   <% if form.object.errors.any? %>
     <p class="error">
       <%= form.object.errors.full_messages.first %>
     </p>
   <% end %>
+
+  <div class="my-5 p-4 bg-gray-50 rounded-lg">
+    <span class="block mb-2 font-bold">Record Content Type</span>
+    <div class="flex gap-4">
+      <label class="flex items-center gap-2 cursor-pointer">
+        <%= form.radio_button :kb_type, "article", checked: true, data: { action: "change->kb-form#toggle" } %>
+        <span>Article (Text)</span>
+      </label>
+      <label class="flex items-center gap-2 cursor-pointer">
+        <%= form.radio_button :kb_type, "standardized", data: { action: "change->kb-form#toggle" } %>
+        <span>Standardized Document (PDF)</span>
+      </label>
+    </div>
+  </div>
+
+
+
+  <%# The PDF Upload Section (Hidden by default) %>
+  <div id="document-section" class="hidden border-2 border-dashed p-10 text-center my-4" data-kb-form-target="document">
+    <%= form.label :document, "Upload PDF Document", class: "block mb-2" %>
+    <%= form.file_field :document, accept: "application/pdf", type: "file", class: "dark-btn" %>
+  </div>
+
+
+  <div data-kb-form-target="article">
 
   <div class="border rounded-lg p-5 my-5">
     <%= form.label :featured_image, class: "block mb-2" %>
@@ -32,6 +57,7 @@
   <div>
     <%= form.label :description, style: "display:block" %>
     <%= form.rich_textarea :description %>
+  </div>
   </div>
 
   <div>

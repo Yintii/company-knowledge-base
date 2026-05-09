@@ -16,6 +16,10 @@ body {
   padding: 1rem;
 }
 
+img.site-logo{
+  height:100px;
+}
+
 h1, h2, h3, h4{
   font-weight: bold;
 }
@@ -107,7 +111,7 @@ nav a {
 
 main {
   max-width: 1024px;
-  margin: 0 auto;
+  margin: 0 auto
 }
 
 .alert,
@@ -124,3 +128,4 @@ section.kb_record{
   flex-flow: column nowrap;
   gap: 1rem;
 }
+

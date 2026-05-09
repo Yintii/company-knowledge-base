@@ -1,4 +1,4 @@
-<h1 class="text-lg font-bold text-center w-150 mx-auto">HCI Knowledge Base</h1>
+<h1 class="text-lg font-bold text-center w-200 mx-auto">Company Knowledge Base</h1>
 
 <div data-controller="live-search">
   <form action="/" method="get"
@@ -26,6 +26,10 @@
               class: "m-5 hover:text-sky-500" %>
         </div>
       <% end %>
+    <% elsif params[:query].present? %>
+      <p class="text-center">
+        Hmmm... there doesn't seem to be anything here...
+      </p>
     <% else %>
       <p class="text-center">
         Type in keywords to search the kb

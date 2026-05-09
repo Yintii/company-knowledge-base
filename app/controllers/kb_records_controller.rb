@@ -88,7 +88,7 @@ class KbRecordsController < ApplicationController
   end
 
   def kb_record_params
-    params.expect(kb_record: [:name, :description, :featured_image])
+    params.expect(kb_record: [:name, :description, :featured_image, :document, :kb_type])
   end
 
   def set_kb_record

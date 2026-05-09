@@ -1,6 +1,8 @@
 class KbRecord < ApplicationRecord
     enum :status, { draft: "draft", published: "published", pending: "pending" }
+    enum :kb_type, { article: "article", standardized: "standardized" }
     has_one_attached :featured_image
+    has_one_attached :document
     has_rich_text :description
     validates :name, presence: true
     belongs_to :user
