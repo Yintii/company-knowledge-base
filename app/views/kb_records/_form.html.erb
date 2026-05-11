@@ -19,12 +19,18 @@
     </div>
   </div>
 
-
+  <div class="flex flex-col">
+    <%= form.label :name %>
+    <%= form.text_field :name,
+                        class: "bg-white border border-solid border-black rounded-lg p-2" %>
+  </div>
 
   <%# The PDF Upload Section (Hidden by default) %>
-  <div id="document-section" class="hidden border-2 border-dashed p-10 text-center my-4" data-kb-form-target="document">
-    <%= form.label :document, "Upload PDF Document", class: "block mb-2" %>
-    <%= form.file_field :document, accept: "application/pdf", type: "file", class: "dark-btn" %>
+  <div id="document-section" class="hidden" data-kb-form-target="document">
+    <div class="border-2 border-dashed p-10 text-center my-4">
+      <%= form.label :document, "Upload PDF Document", class: "block mb-2" %>
+      <%= form.file_field :document, accept: "application/pdf", type: "file", class: "dark-btn" %>
+    </div>
   </div>
 
 
@@ -46,12 +52,6 @@
 
     <%= form.file_field :featured_image, accept: "image/*",
                         class: "p-5 m-5 dark-btn cursor-pointer" %>
-  </div>
-
-  <div class="flex flex-col">
-    <%= form.label :name %>
-    <%= form.text_field :name,
-                        class: "bg-white border border-solid border-black rounded-lg p-2" %>
   </div>
 
   <div>

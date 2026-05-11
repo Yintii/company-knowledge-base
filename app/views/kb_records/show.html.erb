@@ -1,28 +1,62 @@
 <%= render "shared/back-arrow" %>
 <section class="kb_record flex flex-col items-center justify-start my-5">
   <% cache @kb_record do %>
-    <div class="article-title-card">
-      <h1 class="text-center"><%= @kb_record.name %></h1>
-      <div class="image-overlay"></div>
-      <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
+    <% if @kb_record.document.present? %>
+
+    <!-- show pdf with a download btn -->
+    <h2>
+      <%= @kb_record.name %>
+    </h2>
+    <iframe
+          src="<%= url_for(@kb_record.document) %>#toolbar=0"
+          class="w-full border border-gray-300 rounded-sm"
+          style="height: 80vh;"
+          type="application/pdf"
+        >
+        <p class="text-center text-gray-500 p-5">
+          Your browser doesn't support inline PDFs.
+          <%= link_to "Download the PDF", url_for(@kb_record.document), class: "text-blue-500 underline" %>
+        </p>
+      </iframe>
+
+      <div class="flex justify-center mt-3">
+        <%= link_to url_for(@kb_record.document),
+              download: @kb_record.name,
+              class: "dark-btn" do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Download PDF
+        <% end %>
+      </div>
     </div>
 
+    <% else %>
 
-    <div class="overflow-y-scroll max-h-200 w-full my-5 p-5 border border-gray-300 rounded-sm">
-      <% if @kb_record.description.present? %>
-        <%= @kb_record.description%>
-      <% else %>
-        <p class="text-center text-gray-500">Ooops! Nothing to see here... (How embarassing...)</p>
-      <% end %>
-    </div>
 
-  <% end %>
+      <div class="article-title-card">
+        <h1 class="text-center"><%= @kb_record.name %></h1>
+        <div class="image-overlay"></div>
+        <%= image_tag @kb_record.featured_image if @kb_record.featured_image.attached? %>
+      </div>
 
-  <% if authenticated? %>
-    <div class="flex w-full justify-between">
-      <%= render "shared/edit-btn" %>
-      <%= render "shared/delete-btn" %>
-    </div>
+
+      <div class="overflow-y-scroll max-h-200 w-full my-5 p-5 border border-gray-300 rounded-sm">
+        <% if @kb_record.description.present? %>
+          <%= @kb_record.description%>
+        <% else %>
+          <p class="text-center text-gray-500">Ooops! Nothing to see here... (How embarassing...)</p>
+        <% end %>
+      </div>
+
+    <% end %>
+
+    <% if authenticated? %>
+      <div class="flex w-full justify-between">
+        <%= render "shared/edit-btn" %>
+        <%= render "shared/delete-btn" %>
+      </div>
+    <% end %>
   <% end %>
 </section>
 
